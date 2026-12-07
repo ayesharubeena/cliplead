@@ -1,0 +1,53 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Video {
+  id        String    @id @default(cuid())
+  title     String
+  videoUrl  String
+  slug      String    @unique
+  whatsapp  String
+  hotspots  Hotspot[]
+  leads     Lead[]
+  events    Event[]
+  createdAt DateTime  @default(now())
+}
+
+model Hotspot {
+  id        String @id @default(cuid())
+  videoId   String
+  video     Video  @relation(fields: [videoId], references: [id])
+  timestamp Int
+  label     String
+}
+
+model Lead {
+  id        String   @id @default(cuid())
+  videoId   String
+  video     Video    @relation(fields: [videoId], references: [id])
+  name      String
+  phone     String
+  message   String?
+  createdAt DateTime @default(now())
+}
+
+model Event {
+  id        String   @id @default(cuid())
+  videoId   String
+  video     Video    @relation(fields: [videoId], references: [id])
+  type      String
+  createdAt DateTime @default(now())
+}
+
