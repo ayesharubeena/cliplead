@@ -66,8 +66,8 @@ export default function Player({ video }: { video: Video }) {
     `Hi, I am ${done?.name ?? ""} and I just watched "${video.title}". I would like to know more.`
   )}`;
 
-  return (
-    <div className="relative mx-auto max-w-3xl">
+    return (
+    <div className="relative mx-auto max-w-3xl overflow-hidden rounded-2xl border-[1.5px] border-[var(--ink)] bg-black shadow-[6px_6px_0_var(--accent)]">
       <ReactPlayer
         url={video.videoUrl}
         playing={playing}
@@ -80,21 +80,27 @@ export default function Player({ video }: { video: Video }) {
       />
 
       {active && (
-        <div className="absolute inset-0 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-sm rounded-xl bg-white p-6 text-black">
+        <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-sm rounded-2xl bg-white p-6 text-[var(--ink)] shadow-2xl">
             {done ? (
-              <>
-                <p className="mb-4 font-semibold">Thanks, {done.name}!</p>
+              <div className="text-center">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--lime)] text-xl">
+                  ✓
+                </div>
+                <p className="font-display mt-3 text-xl font-bold">Thanks, {done.name}!</p>
+                <p className="mt-1 text-sm text-[var(--muted)]">
+                  Continue the conversation on WhatsApp.
+                </p>
                 <a
                   href={waLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="block rounded bg-green-600 p-3 text-center text-white"
+                  className="btn btn-whatsapp mt-5 w-full"
                 >
                   Chat on WhatsApp
                 </a>
                 <button
-                  className="mt-3 w-full text-sm underline"
+                  className="mt-3 w-full text-sm text-[var(--muted)] hover:text-[var(--ink)]"
                   onClick={() => {
                     setActive(null);
                     setDone(null);
@@ -103,17 +109,17 @@ export default function Player({ video }: { video: Video }) {
                 >
                   Continue watching
                 </button>
-              </>
+              </div>
             ) : (
               <form onSubmit={submit} className="space-y-3">
-                <h3 className="font-semibold">{active.label}</h3>
-                <input name="name" placeholder="Name" required className="w-full rounded border p-2" />
-                <input name="phone" placeholder="Phone" required className="w-full rounded border p-2" />
-                <input name="message" placeholder="Message (optional)" className="w-full rounded border p-2" />
-                <button className="w-full rounded bg-black p-2 text-white">Submit</button>
+                <h3 className="font-display text-xl font-bold">{active.label}</h3>
+                <input name="name" placeholder="Your name" required className="field" />
+                <input name="phone" placeholder="Phone number" required className="field" />
+                <input name="message" placeholder="Message (optional)" className="field" />
+                <button className="btn btn-primary w-full">Submit</button>
                 <button
                   type="button"
-                  className="w-full text-sm underline"
+                  className="w-full text-sm text-[var(--muted)] hover:text-[var(--ink)]"
                   onClick={() => {
                     setActive(null);
                     setPlaying(true);
