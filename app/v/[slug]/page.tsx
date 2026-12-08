@@ -15,9 +15,14 @@ export default async function Watch({
   if (!video) notFound();
 
   return (
-    <main className="p-6">
-      <h1 className="mb-4 text-center text-2xl font-bold">{video.title}</h1>
+    <main className="mx-auto max-w-4xl px-6 py-10">
+      <h1 className="font-display mb-6 text-center text-3xl font-extrabold sm:text-4xl">
+        {video.title}
+      </h1>
       <Player video={JSON.parse(JSON.stringify(video))} />
+      <p className="mt-6 text-center text-sm text-[var(--muted)]">
+        Powered by <span className="font-semibold text-[var(--ink)]">ClipLead</span>
+      </p>
     </main>
   );
 }
