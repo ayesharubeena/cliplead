@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ClipLead
 
-## Getting Started
+Turn any video into a lead capture tool. Add timed lead forms to YouTube or MP4 videos, collect contact details, and continue the conversation on WhatsApp.
 
-First, run the development server:
+*The demo uses placeholder data and a placeholder WhatsApp number.*
+
+## Screenshots
+
+### Home
+![Home page](docs/HomePage.png)
+
+### Create a video
+![Create form](docs/FormPage.png)
+
+### Video ready
+![Video ready](docs/VideoReadyPage.png)
+
+### Watch page
+![Watch page](docs/WatchPage.png)
+
+### Lead form popup
+![Watch page with popup](docs/WatchPagewithPopup.png)
+
+### WhatsApp handoff
+![Conversation to WhatsApp](docs/ConversationtoWhatsapp.png)
+
+### Dashboard
+![Dashboard](docs/Dashboardpage.png)
+
+## Features
+
+- Create an interactive video from any YouTube or MP4 link
+- Timed popups that pause the video and show a lead form
+- WhatsApp click-to-chat handoff with a prefilled message
+- Event tracking: views, popups shown, form submissions
+- Dashboard with conversion rate, lead table and CSV export
+
+## Tech stack
+
+Next.js (App Router), TypeScript, Tailwind CSS, Prisma, PostgreSQL (Neon), Zod, Vercel
+
+## How it works
+
+1. `POST /api/videos` validates input with Zod and stores a video with its hotspots.
+2. The player component listens to playback progress and pauses at each hotspot timestamp. A `useRef` set remembers which hotspots have already fired.
+3. Form submissions are saved through `POST /api/leads`, and every interaction is logged through `POST /api/events`.
+4. `GET /api/dashboard/[slug]` aggregates events with Prisma's `groupBy` to compute views, popups shown and conversion rate.
+
+## Run locally
 
 ```bash
+git clone https://github.com/ayesharubeena/cliplead.git
+cd cliplead
+npm install
+cp .env.example .env   # then add your own database URL
+npx prisma migrate dev
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## What I'd improve next
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Authentication so only the video owner can see the dashboard
+- Rate limiting and view deduplication
+- Automated tests for the API routes
+- An embeddable iframe snippet
